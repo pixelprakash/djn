@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { responsive } from '../utils/imageSizes'
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal'
 import { BLOG_POSTS } from './blogData'
@@ -85,6 +86,7 @@ export default function Blog() {
           >
             <div className="bl-featured-img">
               <img
+                {...responsive(featured.img, '(max-width: 860px) 92vw, 760px')}
                 src={featured.img}
                 alt={featured.title}
                 loading="eager"
@@ -120,7 +122,7 @@ export default function Blog() {
                 onTouchStart={() => preloadForPath(p.href)}
               >
                 <div className="bl-card-img">
-                  <img src={p.img} alt={p.title} loading="lazy" />
+                  <img {...responsive(p.img, '(max-width: 640px) 92vw, 420px')} src={p.img} alt={p.title} loading="lazy" />
                 </div>
                 <div className="bl-card-body">
                   <div className="bl-card-meta">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PROJECTS } from './projectData'
 import { SOCIALS } from '../data/socials'
+import { INTRO, INTERESTS } from '../data/aboutData'
 import { preloadForPath } from '../routePreload'
 import NewsSection from '../components/NewsSection'
 // import WorkIndex from '../components/WorkIndex' // Option 1 only (switched off)
@@ -18,16 +19,6 @@ import LatestNotice from '../components/LatestNotice'
 import usePageTitle from '../hooks/usePageTitle'
 import { homeMeta } from '../seo/routes'
 import './About.css'
-
-const INTERESTS = [
-  'Photography',
-  'Painting & Printmaking',
-  'Design Education',
-  'Heritage Preservation',
-  'Design Research',
-  'VR & Immersive World',
-  'Sustainable Design',
-]
 
 /* Animated underline link — text swaps up to a duplicate copy on hover while
    the underline sweeps in left-to-right (Uiverse "Leo74641727" button style,
@@ -68,8 +59,7 @@ function AboutLines({ withRole = true }) {
     <>
       {withRole && <p className="hp-line"><RoleText /></p>}
       <p className="hp-line">
-        A <strong>designer</strong>, <strong>researcher</strong> and <strong>creative artist</strong> at
-        heart: driven by curiosity, mentorship and a hands-on love of experimentation.
+        {INTRO.map((part, i) => (Array.isArray(part) ? <strong key={i}>{part[0]}</strong> : part))}
       </p>
       <p className="hp-line hp-line--small">
         <span className="hp-line-label">Interests</span> {INTERESTS.join(', ')}.

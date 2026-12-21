@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { resized, responsive } from '../utils/imageSizes'
 import { Deadline, Cta } from './NewsBits'
 import { fmtDate, newsPath } from '../lib/news'
 import './PostCard.css'
@@ -11,7 +12,8 @@ import './PostCard.css'
    full text live there. Content comes from Sanity ("News, update or
    announcement"). */
 
-export default function PostCard({ post, wide = false }) {
+export default function PostCard({ post, wide = false, titleAs = 'h3' }) {
+  const Title = titleAs // h2 on /news, where the cards are the page's own sections
   const shown = post.images.slice(0, 4)
   const extra = post.images.length - shown.length
 
@@ -25,9 +27,9 @@ export default function PostCard({ post, wide = false }) {
               className="pc-cell"
               // A lone image (usually a poster) sits whole on a blurred copy
               // of itself, so every card's picture area is the same shape.
-              style={shown.length === 1 ? { '--pc-fill': `url("${img.thumb}")` } : undefined}
+              style={shown.length === 1 ? { '--pc-fill': `url("${resized(img.thumb, 160)}")` } : undefined}
             >
-              <img src={img.thumb} alt={img.alt} loading="lazy" decoding="async" />
+              <img {...responsive(img.thumb, wide ? '(max-width: 700px) 92vw, 640px' : shown.length > 1 ? '(max-width: 700px) 60vw, 280px' : '(max-width: 700px) 92vw, 440px')} src={img.thumb} alt={img.alt} loading="lazy" decoding="async" />
               {extra > 0 && i === shown.length - 1 && (
                 <span className="pc-extra" aria-hidden="true">+{extra}</span>
               )}
@@ -43,9 +45,9 @@ export default function PostCard({ post, wide = false }) {
           <time className="pc-date" dateTime={post.date}>{fmtDate(post.date)}</time>
           <Deadline closesOn={post.closesOn} />
         </div>
-        <h3 className="pc-title">
+        <Title className="pc-title">
           <Link to={newsPath(post)}>{post.title || post.text.split('\n')[0]}</Link>
-        </h3>
+        </Title>
 
         <p className="pc-text">{post.text.replace(/\s+/g, ' ')}</p>
 

@@ -123,7 +123,8 @@ export const newsPostMeta = post => {
   const image = post.image || (post.images && post.images[0] && post.images[0].src)
   return {
     title,
-    description: clip(post.text),
+    // A one-line update makes too thin a search description on its own.
+    description: clip(String(post.text || '').trim().length < 70 ? `${String(post.text || '').trim().replace(/[.\s]*$/, '')}. News from ${WHO}, IIT Hyderabad.` : post.text),
     path,
     type: 'article',
     image,

@@ -93,7 +93,7 @@ export default function News() {
               const lead = i === 0 && shown.length >= 3
               return (
                 <div className={`nw-cell${lead ? ' nw-cell--lead' : ''}`} key={post.id}>
-                  <PostCard post={post} wide={lead} />
+                  <PostCard post={post} wide={lead} titleAs="h2" />
                 </div>
               )
             })}

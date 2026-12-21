@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { resized, responsive } from '../utils/imageSizes'
 import Reveal from './Reveal'
 import { Deadline, Cta } from './NewsBits'
 import { useCms, FEED_QUERY, mapFeed } from '../lib/cms'
@@ -40,8 +41,8 @@ export default function NewsSection() {
         <Reveal as="article" className="ns-lead">
           {cover && (
             <Link className="ns-lead-fig" to={newsPath(lead)} tabIndex={-1} aria-hidden="true">
-              <span className="ns-lead-media" style={{ '--ns-fill': `url("${cover.thumb}")` }}>
-                <img src={cover.thumb} alt="" loading="lazy" decoding="async" />
+              <span className="ns-lead-media" style={{ '--ns-fill': `url("${resized(cover.thumb, 160)}")` }}>
+                <img {...responsive(cover.thumb, '(max-width: 860px) 92vw, 640px')} src={cover.thumb} alt="" loading="lazy" decoding="async" />
               </span>
             </Link>
           )}

@@ -96,30 +96,29 @@ export default function HeroSlider({ projects, wide = false }) {
         }}
       >
         {projects.map((q, k) => (
-          <Link
-            key={q.id}
-            to={`/work/${q.slug}`}
-            className={`hs-slide${k === i ? ' is-active' : ''}`}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`View project: ${q.title}, ${q.year} (${k + 1} of ${n})`}
-            aria-hidden={k !== i}
-            tabIndex={k === i ? 0 : -1}
-            onMouseEnter={() => preloadForPath(`/work/${q.slug}`)}
-          >
-            <img
-              src={originalUpload(q.cover)}
-              alt=""
-              width="1280"
-              height="720"
-              loading={k === 0 ? 'eager' : 'lazy'}
-              fetchPriority={k === 0 ? 'high' : 'low'}
-              decoding="async"
-            />
-            {/* The cue: appears on hover / focus (always on touch screens). The link
-                already has its own label, so this is decorative. */}
-            <span className="hs-cue" aria-hidden="true">View project <span className="hs-cue-arrow">&rarr;</span></span>
-          </Link>
+          // The wrapper (unstyled) is the carousel's "slide"; the link inside stays a link.
+          <div key={q.id} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={k !== i}>
+            <Link
+              to={`/work/${q.slug}`}
+              className={`hs-slide${k === i ? ' is-active' : ''}`}
+              aria-label={`View project: ${q.title}, ${q.year}`}
+              tabIndex={k === i ? 0 : -1}
+              onMouseEnter={() => preloadForPath(`/work/${q.slug}`)}
+            >
+              <img
+                src={originalUpload(q.cover)}
+                alt=""
+                width="1280"
+                height="720"
+                loading={k === 0 ? 'eager' : 'lazy'}
+                fetchPriority={k === 0 ? 'high' : 'low'}
+                decoding="async"
+              />
+              {/* The cue: appears on hover / focus (always on touch screens). The link
+                  already has its own label, so this is decorative. */}
+              <span className="hs-cue" aria-hidden="true">View project <span className="hs-cue-arrow">&rarr;</span></span>
+            </Link>
+          </div>
         ))}
       </div>
       </div>

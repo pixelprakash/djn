@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { resized, responsive } from '../utils/imageSizes'
 import { Link, useParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import PostCard from '../components/PostCard'
@@ -64,11 +65,11 @@ export default function NewsPost() {
               <button
                 type="button"
                 className="np-cover"
-                style={{ '--np-fill': `url("${cover.thumb}")` }}
+                style={{ '--np-fill': `url("${resized(cover.thumb, 160)}")` }}
                 onClick={() => setSlideshow({ startIdx: 0 })}
                 aria-label={`Open photo 1 of ${post.images.length}`}
               >
-                <img src={cover.src} alt={cover.alt} decoding="async" />
+                <img {...responsive(cover.src, '(max-width: 860px) 92vw, 760px')} src={cover.src} alt={cover.alt} decoding="async" />
               </button>
               {rest.length > 0 && (
                 <div className="np-thumbs">
@@ -80,7 +81,7 @@ export default function NewsPost() {
                       onClick={() => setSlideshow({ startIdx: i + 1 })}
                       aria-label={`Open photo ${i + 2} of ${post.images.length}`}
                     >
-                      <img src={img.thumb} alt="" loading="lazy" decoding="async" />
+                      <img {...responsive(img.thumb, '(max-width: 860px) 60vw, 240px', [360, 540, 800])} src={img.thumb} alt="" loading="lazy" decoding="async" />
                     </button>
                   ))}
                 </div>

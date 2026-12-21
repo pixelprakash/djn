@@ -15,6 +15,7 @@ import {
   SITE, NAME, HOME_TITLE, DEFAULT_IMAGE, CV_TITLES,
   homeMeta, aboutMeMeta, workMeta, resumeMeta, blogsMeta, newsMeta, newsPostMeta, contactMeta, labMeta, cvMeta, projectMeta, postMeta,
 } from '../src/seo/routes.js'
+import { pageBlocks, toHtml, llmsFiles } from './content.mjs'
 import { PROJECTS } from '../src/pages/projectData.js'
 import { BLOG_POSTS } from '../src/pages/blogData.js'
 import { srcSetFor, COVER_SIZES, originalUpload } from '../src/utils/imageSizes.js'
@@ -29,7 +30,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
 // browser; it joins the static pages on the next deploy.
 async function cmsPosts() {
   const API = 'https://q6natj20.apicdn.sanity.io/v2025-01-01/data/query/production'
-  const groq = '*[_type=="blogPost" && defined(slug.current)]|order(publishedAt desc){"slug":slug.current,title,publishedAt,desc,"image":images[0].asset->url}'
+  const groq = '*[_type=="blogPost" && defined(slug.current)]|order(publishedAt desc){"slug":slug.current,title,tag,venue,publishedAt,desc,body,originalHref,externalNote,"image":images[0].asset->url}'
   try {
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), 8000)
@@ -39,6 +40,7 @@ async function cmsPosts() {
     const { result } = await res.json()
     return (result || []).map(p => ({
       slug: p.slug, title: p.title, desc: p.desc || '',
+      tag: p.tag, venue: p.venue, body: p.body, originalHref: p.originalHref, externalNote: p.externalNote,
       iso: p.publishedAt ? p.publishedAt.slice(0, 10) : undefined,
       image: p.image ? `${p.image}?w=1200&h=630&fit=crop&auto=format` : undefined,
       cover: p.image,
@@ -52,7 +54,7 @@ async function cmsPosts() {
 // News & updates published in the CMS get their own page too.
 async function cmsNews() {
   const API = 'https://q6natj20.apicdn.sanity.io/v2025-01-01/data/query/production'
-  const groq = '*[_type=="feedPost"]|order(publishedAt desc){"slug":coalesce(slug.current,_id),title,text,publishedAt,"image":images[0].asset->url}'
+  const groq = '*[_type=="feedPost"]|order(publishedAt desc){"slug":coalesce(slug.current,_id),title,text,topic,closesOn,ctaLabel,ctaUrl,linkedinUrl,publishedAt,"image":images[0].asset->url}'
   try {
     const ctrl = new AbortController()
     const timer = setTimeout(() => ctrl.abort(), 8000)
@@ -62,6 +64,8 @@ async function cmsNews() {
     const { result } = await res.json()
     return (result || []).map(p => ({
       slug: p.slug, title: p.title || '', text: p.text || '',
+      topic: p.topic || '', closesOn: p.closesOn || '', url: p.linkedinUrl || '',
+      cta: p.ctaUrl ? { label: p.ctaLabel || 'Learn more', url: p.ctaUrl } : null,
       iso: p.publishedAt ? p.publishedAt.slice(0, 10) : undefined,
       image: p.image ? `${p.image}?w=1200&h=630&fit=crop&auto=format` : undefined,
     }))
@@ -82,6 +86,9 @@ const pages = [
   ...posts.map(p => ({ ...postMeta(p), cover: p.cover || (p.images && p.images[0]) })),
   ...news.map(newsPostMeta),
 ]
+
+// The words of every page (see scripts/content.mjs).
+const content = pageBlocks({ posts, news })
 
 function swap(html, re, value, label) {
   if (!re.test(html)) { console.warn(`[prerender] template has no ${label}`); return html }
@@ -134,7 +141,11 @@ function render(meta) {
   // Visible only with JavaScript off (and read by crawlers that don't run it).
   const nav = [['About', '/about'], ['Work', '/work'], ['Resume', '/resume'], ['News', '/news'], ['Blogs', '/blogs'], ['Contact', '/contact']]
     .map(([n, p]) => `<a href="${p}">${n}</a>`).join(' · ')
-  const body = `<noscript><main><h1>${esc(meta.title || NAME)}</h1><p>${esc(meta.description)}</p><nav>${nav}</nav></main></noscript>`
+  const words = content[meta.path] ? toHtml(content[meta.path]) : `<h1>${esc(meta.title || NAME)}</h1>\n<p>${esc(meta.description)}</p>`
+  // Without JavaScript the app's container stays empty but still fills the screen and the
+  // page can't scroll (index.css makes #root the scroller), so the words would be out of
+  // reach: hide the container and let the page scroll normally.
+  const body = `<noscript><style>#root{display:none}html,body{height:auto;overflow:auto}</style><main style="max-width:46rem;margin:0 auto;padding:24px 16px;line-height:1.6"><nav>${nav}</nav>\n${words}</main></noscript>`
   h = h.replace('<div id="root"></div>', () => `<div id="root"></div>\n    ${body}`)
   return h
 }
@@ -160,6 +171,10 @@ writeFileSync(join(DIST, 'app.html'), bare)
 writeFileSync(join(DIST, '404.html'), bare
   .replace(/<title>[\s\S]*?<\/title>/, `<title>Page not found — ${NAME}</title>`)
   .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, follow" />'))
+
+const llms = llmsFiles(pages, content)
+writeFileSync(join(DIST, 'llms.txt'), llms.index)
+writeFileSync(join(DIST, 'llms-full.txt'), llms.full)
 
 const today = new Date().toISOString().slice(0, 10)
 const urls = pages.map(m => `  <url><loc>${SITE}${m.path}</loc><lastmod>${today}</lastmod></url>`).join('\n')

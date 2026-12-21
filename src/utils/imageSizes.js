@@ -8,16 +8,29 @@
 export const COVER_WIDTHS = [640, 1024, 1600]
 export const COVER_SIZES = '(max-width: 860px) 94vw, 1300px'
 
+const isSanity = url => url.includes('cdn.sanity.io')
+const isBlogger = url => /googleusercontent\.com\/.*\/s\d+\//.test(url)
+
+// The same picture at (at most) `w` pixels wide. `fit=max` matters on Sanity: without
+// it a small original is blown up to the requested width, which doubles the download
+// and adds no detail.
+export function resized(url, w) {
+  if (!url) return url
+  if (isSanity(url)) return `${url.split('?')[0]}?w=${w}&fit=max&auto=format&q=75`
+  if (isBlogger(url)) return url.replace(/\/s\d+\//, `/s${w}/`)
+  return url
+}
+
 export function srcSetFor(url, widths = COVER_WIDTHS) {
-  if (!url) return undefined
-  if (url.includes('cdn.sanity.io')) {
-    const base = url.split('?')[0]
-    return widths.map(w => `${base}?w=${w}&auto=format&q=80 ${w}w`).join(', ')
-  }
-  if (/googleusercontent\.com\/.*\/s\d+\//.test(url)) {
-    return widths.map(w => `${url.replace(/\/s\d+\//, `/s${w}/`)} ${w}w`).join(', ')
-  }
-  return undefined
+  if (!url || !(isSanity(url) || isBlogger(url))) return undefined
+  return widths.map(w => `${resized(url, w)} ${w}w`).join(', ')
+}
+
+// <img {...responsive(url, sizes)} src={url} />: the browser picks the width that
+// suits the slot and the screen. Nothing is added for pictures that can't be resized.
+export function responsive(url, sizes, widths = [360, 540, 800, 1200, 1600]) {
+  const srcSet = srcSetFor(url, widths)
+  return srcSet ? { sizes, srcSet } : {}
 }
 
 // WordPress keeps the original upload next to the resized copies ("name-1024x681.jpg" ->

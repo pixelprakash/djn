@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { responsive } from '../utils/imageSizes'
 import { createPortal } from 'react-dom'
 import './PhotoGallery.css'
 
@@ -144,7 +145,7 @@ export function PhotoGrid({ images, onOpen, label }) {
           aria-label={`Open photo ${i + 1} of ${images.length}${label ? ` from ${label}` : ''}`}
           onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(i) } }}
         >
-          <img src={src} alt="" loading="lazy" decoding="async" />
+          <img {...responsive(src, variant === 'pg-many' ? '(max-width: 640px) 50vw, 400px' : '(max-width: 640px) 92vw, 640px')} src={src} alt="" loading="lazy" decoding="async" />
           <div className="pg-veil" aria-hidden />
           <span className="pg-num">{String(i + 1).padStart(2,'0')}</span>
         </div>

@@ -3,7 +3,7 @@ import PageHero from '../components/PageHero'
 import usePageTitle from '../hooks/usePageTitle'
 import { contactMeta } from '../seo/routes'
 import useStackedLayers from '../hooks/useStackedLayers'
-import { social } from '../data/socials'
+import { PLACE, links, MAP_URL } from '../data/contactData'
 import './Contact.css'
 
 // ── One thing to fill in ─────────────────────────────────────────────
@@ -11,19 +11,6 @@ import './Contact.css'
 // replace YOUR_FORM_ID with its id (the part after /f/). Until then every
 // submission fails and the visitor sees the error message below.
 const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'
-
-// Social profiles come from the shared list (src/data/socials.js); the two
-// non-social links are added here.
-const links = [
-  ...['LinkedIn', 'Instagram', 'Facebook', 'Google Scholar'].map(l => {
-    const { href, handle } = social(l)
-    return { label: l, value: handle, href }
-  }),
-  { label: 'ResearchGate', value: 'Deepak Mathew',        href: 'https://www.researchgate.net/profile/Deepak-Mathew-3' },
-  { label: 'Website',      value: 'deepakjohnmathew.net', href: 'https://deepakjohnmathew.net' },
-]
-
-const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Indian+Institute+of+Technology+Hyderabad+Kandi+Sangareddy'
 
 const FIELD_ORDER = ['firstName', 'lastName', 'email', 'subject', 'message']
 const EMPTY = { firstName: '', lastName: '', email: '', subject: '', message: '' }
@@ -187,8 +174,8 @@ export default function Contact() {
 
           <section className="contact-block">
             <h2 className="contact-block-title">Based at</h2>
-            <p className="contact-place">Indian Institute of Technology Hyderabad</p>
-            <p className="contact-address">Kandi, Sangareddy<br />Telangana 502284, India</p>
+            <p className="contact-place">{PLACE.name}</p>
+            <p className="contact-address">{PLACE.lines[0]}<br />{PLACE.lines[1]}</p>
             <a className="contact-maplink" href={MAP_URL} target="_blank" rel="noreferrer">
               View on map <span aria-hidden="true">&#8599;</span>
             </a>

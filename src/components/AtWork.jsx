@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import clip from '../assets/at-work.mp4'
 import poster from '../assets/at-work-poster.webp'
+import photo480 from '../assets/djteaching-480.webp'
 import photo640 from '../assets/djteaching-640.webp'
 import photo960 from '../assets/djteaching-960.webp'
 import './AtWork.css'
@@ -64,7 +65,7 @@ export default function AtWork({ withPhoto = false }) {
           <figure className="aw-photo">
             <img
               src={photo960}
-              srcSet={`${photo640} 640w, ${photo960} 960w`}
+              srcSet={`${photo480} 480w, ${photo640} 640w, ${photo960} 960w`}
               sizes="(max-width: 860px) 92vw, 40vw"
               width="1280"
               height="923"

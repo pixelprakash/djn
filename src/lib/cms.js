@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { resized } from '../utils/imageSizes'
 
 // Content for News & Updates (home page) and the Blog comes from Sanity (the studio in
 // /studio, deployed separately). Reading is public -- the project id below
@@ -92,7 +93,7 @@ export function useCms(key, groq, map, fallback) {
 /* ── Shaping what Sanity returns into what the pages already expect ── */
 
 // Sanity's image CDN resizes and re-encodes on the fly via URL parameters.
-export const sized = (url, w) => (url ? `${url}?w=${w}&auto=format&q=82` : url)
+export const sized = (url, w) => resized(url, w)
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const monthYear = iso => {

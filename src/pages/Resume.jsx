@@ -7,6 +7,7 @@ import usePageTitle from '../hooks/usePageTitle'
 import { resumeMeta } from '../seo/routes'
 import useStackedLayers from '../hooks/useStackedLayers'
 import { positions, education, awards, papers, researchAreas } from './resumeData'
+import { TITLE_LINE, NODAL_LINES } from '../data/resumeHeader'
 import './Resume.css'
 
 /* -- DATA -- (the lists live in resumeData.js) */
@@ -29,7 +30,7 @@ export default function Resume() {
       {/* -- HEADER -- */}
       <PageHero
         title={<>Deepak John<br />Mathew</>}
-        sub="Professor of Design · IIT Hyderabad"
+        sub={TITLE_LINE}
         aside={
           <Portrait
             className="ph-portrait"
@@ -42,8 +43,8 @@ export default function Resume() {
         }
       >
         <p className="r-nodal">
-          Principal Investigator &amp; Nodal Coordinator, Design Innovation Centre<br />
-          Ministry of Education, Govt. of India
+          {NODAL_LINES[0]}<br />
+          {NODAL_LINES[1]}
         </p>
         <div className="r-links">
           {links.map(l => (
