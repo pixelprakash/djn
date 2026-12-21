@@ -6,7 +6,7 @@
      and image for each URL.
    Pure JS on purpose: no React, no CSS imports, so Node can load it. */
 
-export const SITE = 'https://djn.vercel.app'
+export const SITE = 'https://www.deepakjohnmathew.com'
 export const NAME = 'Deepak John Mathew'
 export const HOME_TITLE = 'Deepak John Mathew — Professor of Design, IIT Hyderabad'
 export const DEFAULT_IMAGE = `${SITE}/og-image.jpg`
@@ -73,7 +73,7 @@ export const aboutMeMeta = () => ({
   type: 'profile',
   ld: [
     crumbs([['About Me', '/about/me']]),
-    { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: NAME, url: SITE + '/' } },
+    { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', '@id': SITE + '/#person', name: NAME, url: SITE + '/' } },
   ],
 })
 
@@ -94,7 +94,7 @@ export const resumeMeta = () => ({
   type: 'profile',
   ld: [
     crumbs([['Resume', '/resume']]),
-    { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: NAME, url: SITE + '/' } },
+    { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@type': 'Person', '@id': SITE + '/#person', name: NAME, url: SITE + '/' } },
   ],
 })
 

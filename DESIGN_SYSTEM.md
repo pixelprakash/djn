@@ -261,6 +261,7 @@ Conventions every page and component follows -- keep them when adding to the sit
 - A post page may say "not found" only after this visit's own content request has answered (`fresh` from `useCms`), never from the saved copy.
 - Spoken names (`aria-label`) must contain the words visible on the control (WCAG 2.5.3).
 - The home page preloads the slideshow's first image (`originalUpload()` in `src/utils/imageSizes.js`, shared by the slider and the prerender step).
+- **Address:** the site is `https://www.deepakjohnmathew.com` (domain and DNS on Vercel; the bare domain and `djn.vercel.app` forward to it). The address lives in `SITE` (`src/seo/routes.js`), `index.html`, `public/robots.txt` and the host redirect in `vercel.json`. Any new address must also be added to Sanity's CORS origins, or News and Blogs come up empty.
 
 ## Home page redesign (Oct 2026): work first
 

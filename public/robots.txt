@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://djn.vercel.app/sitemap.xml
+Sitemap: https://www.deepakjohnmathew.com/sitemap.xml
