@@ -17,6 +17,12 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "djn.vercel.app" }],
+      "destination": "https://www.deepakjohnmathew.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "djn.vercel.app" }],
       "destination": "https://www.deepakjohnmathew.com/:path*",
