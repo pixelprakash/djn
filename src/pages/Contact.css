@@ -60,8 +60,25 @@
   box-shadow: var(--shadow-rest);
 }
 
+/* The email address, large enough to read off the screen and tap. */
+.contact-email {
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 3.4vw, 2.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.contact-email:hover { color: var(--accent); }
+.contact-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
 /* ==========================================
-   FORM
+   FORM (used by components/ContactForm.jsx, switched off for now)
 ========================================== */
 .contact-form {
   display: flex;

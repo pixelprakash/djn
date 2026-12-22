@@ -13,7 +13,7 @@ import './Resume.css'
 /* -- DATA -- (the lists live in resumeData.js) */
 
 const links = [
-  { label: 'Website',       href: 'https://deepakjohnmathew.net',                                          text: 'deepakjohnmathew.net' },
+  { label: 'Old website',   href: 'https://deepakjohnmathew.net',                                          text: 'Old website' },
   { label: 'IIT Hyderabad', href: 'https://design.iith.ac.in/iitdesign_peoples/deepak-john-mathew-phd/',   text: 'IIT Profile' },
   { label: 'Google Scholar',href: social('Google Scholar').href,                                    text: 'Scholar' },
   { label: 'LinkedIn',      href: social('LinkedIn').href,                                          text: 'LinkedIn' },

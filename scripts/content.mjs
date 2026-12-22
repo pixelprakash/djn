@@ -14,7 +14,7 @@ import { SPONSORED, SOLO_SHOWS, EXHIBITIONS } from '../src/pages/exhibitionData.
 import { positions, education, awards, papers, researchAreas } from '../src/pages/resumeData.js'
 import { TITLE_LINE, NODAL_LINES } from '../src/data/resumeHeader.js'
 import { ROLE, INTRO, INTERESTS, BIO } from '../src/data/aboutData.js'
-import { PLACE, links as CONTACT_LINKS, MAP_URL } from '../src/data/contactData.js'
+import { EMAIL, PLACE, links as CONTACT_LINKS, MAP_URL } from '../src/data/contactData.js'
 import { SOCIALS } from '../src/data/socials.js'
 
 const join = parts => parts.filter(Boolean).join(' · ')
@@ -142,6 +142,8 @@ export function pageBlocks({ posts, news }) {
   pages['/contact'] = [
     ['h1', 'Get in Touch'],
     ['p', 'For research collaborations, speaking engagements, and academic partnerships.'],
+    ['h2', 'Email'],
+    ['ul', [[EMAIL, `mailto:${EMAIL}`]]],
     ['h2', 'Based at'],
     ['p', `${PLACE.name}, ${PLACE.lines.join(', ')}`],
     ['ul', [['View on map', MAP_URL]]],
