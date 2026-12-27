@@ -59,7 +59,7 @@ const crumbs = trail => ({
 export const homeMeta = () => ({
   title: null,
   description:
-    'Deepak John Mathew is Professor and Founding Head of Design at IIT Hyderabad, specializing in digital heritage, AR/VR, photography and design innovation.',
+    'Official website of Prof. Deepak John Mathew, Professor and Founding Head of Design at IIT Hyderabad: photography, digital heritage, AR/VR and design research.',
   path: '/about',
   type: 'website',
   ld: [],
